@@ -1,0 +1,36 @@
+/* ============================================================
+   LoginPage
+   ============================================================ */
+
+.login-page {
+  background-color: var(--color-bg-white);
+}
+
+.login-page__inner {
+  flex: 1;
+  padding: 44px var(--spacing-page-x) 48px;
+}
+
+.login-page__title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text-heading);
+  letter-spacing: -0.4px;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.login-page__subtitle {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  margin-bottom: 32px;
+}
+
+.login-page__form {
+  width: 100%;
+}
+
+.login-page__submit {
+  margin-top: 8px;
+}

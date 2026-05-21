@@ -1,0 +1,39 @@
+/* ============================================================
+   WelcomePage
+   ============================================================ */
+
+.welcome-page {
+  background-color: var(--color-bg-page);
+  justify-content: flex-end;
+}
+
+.welcome-page__spacer {
+  flex: 1;
+}
+
+.welcome-page__content {
+  padding: 32px var(--spacing-page-x) 52px;
+}
+
+.welcome-page__title {
+  font-size: 27px;
+  font-weight: 700;
+  color: var(--color-text-heading);
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+
+.welcome-page__description {
+  font-size: 13.5px;
+  color: var(--color-text-body);
+  line-height: 1.65;
+  margin-bottom: 36px;
+  max-width: 260px;
+}
+
+.welcome-page__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

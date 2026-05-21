@@ -1,0 +1,264 @@
+/* ============================================================
+   GLOBAL STYLES — PopX
+   Design tokens, resets, shared utilities
+   ============================================================ */
+
+/* --- Google Font is loaded in index.html --- */
+
+/* --- CSS Variables (Design Tokens) --- */
+:root {
+  /* Brand */
+  --color-primary: #6c25ff;
+  --color-primary-hover: #5a1ee0;
+  --color-primary-light: #d8c8ff;
+  --color-primary-light-hover: #c8b5ff;
+
+  /* Text */
+  --color-text-heading: #1a1a2e;
+  --color-text-body: #4a4a6a;
+  --color-text-muted: #9090aa;
+  --color-text-label: #6c25ff;
+
+  /* Backgrounds */
+  --color-bg-page: #f7f8fa;
+  --color-bg-white: #ffffff;
+  --color-bg-outer: #dcdce8;
+
+  /* Borders */
+  --color-border: #e2dff0;
+  --color-border-input: #d8d5e8;
+
+  /* Spacing */
+  --spacing-page-x: 28px;
+
+  /* Border Radius */
+  --radius-button: 8px;
+  --radius-phone: 40px;
+
+  /* Font */
+  --font-family: "Poppins", sans-serif;
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+}
+
+/* --- Reset --- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: var(--font-family);
+  background-color: var(--color-bg-outer);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+/* --- Phone Frame --- */
+.phone-frame {
+  width: 390px;
+  min-height: 844px;
+  background-color: var(--color-bg-page);
+  border-radius: var(--radius-phone);
+  box-shadow:
+    0 32px 80px rgba(0, 0, 0, 0.22),
+    0 0 0 1px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Full-width on small screens */
+@media (max-width: 430px) {
+  #root {
+    padding: 0;
+    align-items: flex-start;
+  }
+  .phone-frame {
+    width: 100vw;
+    min-height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  html,
+  body {
+    background-color: var(--color-bg-page);
+  }
+}
+
+/* --- Page Wrapper --- */
+.page {
+  width: 100%;
+  min-height: 844px;
+  display: flex;
+  flex-direction: column;
+  animation: pageFadeIn 0.28s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* --- Shared Buttons --- */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 15px 20px;
+  border: none;
+  border-radius: var(--radius-button);
+  font-family: var(--font-family);
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  transition:
+    filter var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.btn:active {
+  transform: scale(0.975);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-bg-white);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.btn-secondary {
+  background-color: var(--color-primary-light);
+  color: var(--color-text-heading);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-primary-light-hover);
+}
+
+/* --- Shared Form Field --- */
+.field {
+  margin-bottom: 22px;
+}
+
+.field__label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--color-text-label);
+  margin-bottom: 5px;
+  letter-spacing: 0.1px;
+}
+
+.field__label--required::after {
+  content: " *";
+  color: var(--color-primary);
+}
+
+.field__input {
+  display: block;
+  width: 100%;
+  padding: 10px 0 9px;
+  border: none;
+  border-bottom: 1.5px solid var(--color-border-input);
+  background: transparent;
+  font-family: var(--font-family);
+  font-size: 13.5px;
+  color: var(--color-text-heading);
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.field__input::placeholder {
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.field__input:focus {
+  border-bottom-color: var(--color-primary);
+}
+
+/* --- Shared Radio Group --- */
+.radio-group {
+  margin-bottom: 28px;
+}
+
+.radio-group__label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--color-text-label);
+  margin-bottom: 12px;
+}
+
+.radio-group__label--required::after {
+  content: " *";
+  color: var(--color-primary);
+}
+
+.radio-group__options {
+  display: flex;
+  gap: 28px;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.radio-option__input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color var(--transition-fast);
+}
+
+.radio-option__input:checked {
+  border-color: var(--color-primary);
+}
+
+.radio-option__input:checked::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background-color: var(--color-primary);
+  border-radius: 50%;
+}
+
+.radio-option__text {
+  font-size: 13px;
+  color: var(--color-text-heading);
+}

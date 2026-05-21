@@ -1,0 +1,25 @@
+/* ============================================================
+   CreateAccountPage
+   ============================================================ */
+
+.create-account-page {
+  background-color: var(--color-bg-white);
+}
+
+.create-account-page__inner {
+  flex: 1;
+  padding: 44px var(--spacing-page-x) 48px;
+}
+
+.create-account-page__title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text-heading);
+  letter-spacing: -0.4px;
+  line-height: 1.3;
+  margin-bottom: 28px;
+}
+
+.create-account-page__form {
+  width: 100%;
+}
